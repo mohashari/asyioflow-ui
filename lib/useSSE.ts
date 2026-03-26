@@ -23,6 +23,7 @@ export function useSSE<T = unknown>(url: string, onMessage: (data: T) => void): 
         }
       }
       es.onerror = () => {
+        es.onerror = null  // prevent multiple fires
         es.close()
         if (stopped) return
         setTimeout(() => {

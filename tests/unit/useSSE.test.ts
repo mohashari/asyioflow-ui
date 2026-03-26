@@ -48,11 +48,13 @@ describe('useSSE', () => {
 
   it('reconnects after error', () => {
     jest.useFakeTimers()
-    renderHook(() => useSSE('/api/jobs/stream', jest.fn()))
+    const { unmount } = renderHook(() => useSSE('/api/jobs/stream', jest.fn()))
     const source1 = MockEventSource.instances[0]
     act(() => source1.simulateError())
     act(() => jest.advanceTimersByTime(1100)) // backoff: 1s
     expect(MockEventSource.instances.length).toBe(2)
+    unmount()
+    jest.clearAllTimers()
     jest.useRealTimers()
   })
 })
