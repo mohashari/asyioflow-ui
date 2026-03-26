@@ -8,4 +8,12 @@ export const handlers = [
   http.post('/api/run-workflow', () =>
     HttpResponse.json({ steps: {}, status: 'completed' })
   ),
+  http.get('/api/jobs/stream', () => {
+    return new Response(': heartbeat\n\n', {
+      headers: {
+        'Content-Type': 'text/event-stream',
+        'Cache-Control': 'no-cache',
+      },
+    })
+  }),
 ]
