@@ -12,7 +12,7 @@ export async function POST(req: Request) {
 
   const parsed = WorkflowSchema.safeParse(body)
   if (!parsed.success) {
-    return Response.json({ error: parsed.error.message }, { status: 400 })
+    return Response.json({ error: parsed.error.issues }, { status: 400 })
   }
 
   const client = new AysioFlowClient({ baseUrl: ENGINE_URL })
@@ -26,7 +26,7 @@ export async function POST(req: Request) {
         status: 'failed',
         failedStep: err.stepName,
         failedJobId: err.jobId,
-      })
+      }, { status: 422 })
     }
     if (err instanceof WorkflowTimeoutError) {
       return Response.json({
