@@ -24,6 +24,7 @@ export function JobsTable({ jobs, maxRows }: Props) {
     .slice(0, maxRows)
 
   async function handleCancel(id: string) {
+    setCancelError(null)
     try {
       await cancelJob(id)
     } catch {
@@ -36,6 +37,7 @@ export function JobsTable({ jobs, maxRows }: Props) {
       {cancelError && <p className="text-red-600 text-sm mb-2">{cancelError}</p>}
       <div className="mb-3">
         <select
+          aria-label="Filter by status"
           className="border border-gray-300 rounded px-2 py-1 text-sm"
           value={filter}
           onChange={(e) => setFilter(e.target.value as JobStatus | 'all')}
