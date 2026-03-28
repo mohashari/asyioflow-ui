@@ -34,7 +34,7 @@ test('jobs list shows 3 rows', async ({ page }) => {
 
 test('filter by running shows 1 row', async ({ page }) => {
   await page.goto('/jobs')
-  await page.selectOption('select', 'running')
+  await page.selectOption('[aria-label="Filter by status"]', 'running')
   const rows = page.locator('tbody tr')
   await expect(rows).toHaveCount(1)
   await expect(rows.first()).toContainText('email')

@@ -21,10 +21,12 @@ test.beforeEach(async ({ page }) => {
 
 test('metrics page shows 4 cards with numeric values', async ({ page }) => {
   await page.goto('/metrics')
-  await expect(page.locator('text=100')).toBeVisible()
-  await expect(page.locator('text=95')).toBeVisible()
-  await expect(page.locator('text=3')).toBeVisible()
-  await expect(page.locator('text=2')).toBeVisible()
+  // Scope to the card value paragraphs (text-3xl bold) to avoid matching other page content
+  const values = page.locator('p.text-3xl')
+  await expect(values.nth(0)).toHaveText('100')
+  await expect(values.nth(1)).toHaveText('95')
+  await expect(values.nth(2)).toHaveText('3')
+  await expect(values.nth(3)).toHaveText('2')
 })
 
 test('metrics page shows all 4 card titles', async ({ page }) => {
