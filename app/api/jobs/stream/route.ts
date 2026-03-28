@@ -7,6 +7,7 @@ export async function GET() {
   try {
     const upstream = await fetch(`${ENGINE_URL}/api/v1/jobs/stream`, {
       headers: { Accept: 'text/event-stream' },
+      signal: AbortSignal.timeout(5000),
     })
     return new Response(upstream.body, {
       headers: {
