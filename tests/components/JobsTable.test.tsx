@@ -56,6 +56,6 @@ describe('JobsTable', () => {
       j.id === 'aaaa-0000' ? { ...j, status: 'completed' as const } : j
     )
     rerender(<JobsTable jobs={updatedJobs} />)
-    expect(screen.getByText('completed')).toBeInTheDocument()
+    expect(screen.getAllByText('completed')).toHaveLength(2) // aaaa-0000 updated + bbbb-1111 unchanged
   })
 })
