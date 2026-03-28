@@ -31,7 +31,10 @@ export default function JobDetailPage({ params }: Props) {
     if (!id) return
     getJob(id)
       .then(setJob)
-      .catch(() => setNotFound(true))
+      .catch((e: Error) => {
+        if (e.message.includes('API error 404')) setNotFound(true)
+        else setCancelErr('Failed to load job')
+      })
   }, [id])
 
   // Live update from context
@@ -57,6 +60,7 @@ export default function JobDetailPage({ params }: Props) {
   const isTerminal = (TERMINAL as readonly string[]).includes(job.status)
 
   async function handleCancel() {
+    setCancelErr(null)
     try {
       await cancelJob(id!)
     } catch {
